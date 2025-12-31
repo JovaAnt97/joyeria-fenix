@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${p.nombre + ' | Joyería Fénix'}">Detalle Joya</title>
+    <link rel="stylesheet" th:href="@{/resources/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/resources/css/estilos_fenix.css}">
+    <style>
+        .img-detalle { max-width: 100%; border-radius: 10px; shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .precio-grande { font-size: 2.5rem; color: #d4af37; font-weight: bold; }
+        .badge-categoria { background-color: #f0c44c; color: #000; padding: 5px 15px; border-radius: 20px; }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container my-5">
+        <div class="card glass-card border-0 shadow-lg overflow-hidden">
+            <div class="row g-0">
+                <div class="col-md-6 bg-white d-flex align-items-center justify-content-center p-5">
+                    <img th:src="@{${p.imagenUrl}}" class="img-fluid rounded shadow-lg" th:alt="${p.nombre}" style="max-height: 500px; object-fit: contain;">
+                </div>
+                <div class="col-md-6 p-5 d-flex flex-column justify-content-center">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a th:href="@{/}" class="text-gold">Tienda</a></li>
+                            <li class="breadcrumb-item active text-uppercase small" th:text="${p.categoria}">Categoría</li>
+                        </ol>
+                    </nav>
+                    <h1 class="display-5 fw-bold mb-3" th:text="${p.nombre}">Nombre de la Joya</h1>
+                    <h2 class="text-gold fw-bold mb-4" th:text="${'$' + p.precio + ' MXN'}">$0.00</h2>
+                    
+                    <h6 class="text-uppercase fw-bold text-muted small">Descripción del Artesano</h6>
+                    <p class="text-secondary lead mb-5" th:text="${p.descripcion}">Descripción detallada.</p>
+                    
+                    <div class="d-grid gap-3">
+                        <button class="btn btn-dark btn-lg py-3 fw-bold border-gold text-gold">
+                            AGREGAR A MI COLECCIÓN
+                        </button>
+                        <div class="text-center">
+                            <small class="text-muted"><i class="bi bi-shield-check"></i> Certificado de autenticidad incluido</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

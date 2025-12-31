@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Diseñador de Joyas | Joyería Fénix</title>
+
+    <link rel="stylesheet" th:href="@{/resources/css/bootstrap.min.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Cinzel:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    
+
+    <style>
+
+        .preview-area {
+
+            background: #f8f9fa;
+
+            border: 2px dashed #d4af37;
+
+            min-height: 200px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 15px;
+
+            margin-bottom: 20px;
+
+            overflow: hidden;
+
+        }
+
+        #textPreview {
+
+            transition: all 0.3s ease;
+
+            color: #d4af37; /* Color Oro */
+
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+
+        }
+
+        .font-card { cursor: pointer; border: 1px solid #ddd; transition: 0.3s; }
+
+        .font-card:hover { border-color: #d4af37; background: #fffdf5; }
+
+        .active-font { border: 2px solid #d4af37 !important; background: #fffdf5; }
+
+    </style>
+
+</head>
+
+<body class="bg-light">
+
+
+
+<div class="container my-5">
+
+    <div class="row">
+
+        <div class="col-md-5">
+
+            <div class="card shadow p-4">
+
+                <h3 class="mb-4">Configura tu Diseño</h3>
+
+                
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">Texto (Nombre o Apellido)</label>
+
+                    <input type="text" id="inputTexto" class="form-control form-control-lg" placeholder="Agrega un texto" maxlength="12" oninput="actualizar()">
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">Tipo de Joya</label>
+
+                    <select id="tipoJoya" class="form-select" onchange="actualizar()">
+
+                        <option value="dije">Dije (Cadena no incluida)</option>
+
+                        <option value="esclava">Esclava (Pulsera reforzada +$3,000)</option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">Material</label>
+
+                    <div class="form-check">
+
+                        <input class="form-check-input" type="radio" name="material" id="oro" value="2500" checked onchange="actualizar()">
+
+                        <label class="form-check-label">Oro 10K ($2,500 x letra)</label>
+
+                    </div>
+
+                    <div class="form-check">
+
+                        <input class="form-check-input" type="radio" name="material" id="plata" value="600" onchange="actualizar()">
+
+                        <label class="form-check-label">Plata .925 ($600 x letra)</label>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">Tamaño de Letra</label>
+
+                    <input type="range" class="form-range" id="sizeRange" min="30" max="100" value="60" oninput="actualizar()">
+
+                </div>
+
+
+
+                <label class="form-label fw-bold">Estilo de Letra</label>
+
+                <div class="row g-2" id="fontGrid">
+
+                    <div class="col-6">
+
+                        <div class="font-card p-2 text-center rounded active-font" onclick="cambiarFont('Dancing Script', this)">
+
+                            <span style="font-family: 'Dancing Script'; font-size: 1.2rem;">Elegante</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <div class="font-card p-2 text-center rounded" onclick="cambiarFont('Pacifico', this)">
+
+                            <span style="font-family: 'Pacifico'; font-size: 1.2rem;">Moderna</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <div class="font-card p-2 text-center rounded" onclick="cambiarFont('Cinzel', this)">
+
+                            <span style="font-family: 'Cinzel'; font-size: 1.2rem;">Clásica</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <div class="font-card p-2 text-center rounded" onclick="cambiarFont('Great Vibes', this)">
+
+                            <span style="font-family: 'Great Vibes'; font-size: 1.2rem;">Cursiva</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-7">
+
+            <div class="card shadow p-4 text-center">
+
+                <h4 class="mb-3">Vista Previa</h4>
+
+                <div class="preview-area">
+
+                    <h1 id="textPreview" style="font-family: 'Dancing Script'; font-size: 60px;">SU TEXTO</h1>
+
+                </div>
+
+
+
+                <div class="bg-dark text-warning p-4 rounded shadow-sm">
+
+                    <h5 class="text-white">Resumen de Cotización</h5>
+
+                    <hr class="bg-warning">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>Letras detectadas:</span>
+
+                        <span id="numLetras">0</span>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>Peso estimado:</span>
+
+                        <span id="pesoEst">0g</span>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+
+                        <h3>TOTAL:</h3>
+
+                        <h3 id="precioTotal">$0.00</h3>
+
+                    </div>
+
+                    <button class="btn btn-warning w-100 mt-3 fw-bold">PEDIR ESTA PIEZA</button>
+
+                </div>
+
+                <p class="text-muted mt-3 small">*Los precios son informativos y pueden variar según el tipo de letra.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+
+  <div id="toastCarrito" class="toast align-items-center text-white bg-dark border-warning" role="alert" aria-live="assertive" aria-atomic="true">
+
+    <div class="d-flex">
+
+      <div class="toast-body">
+
+        <span class="me-2">💎</span> ¡Joya añadida al carrito con éxito!
+
+      </div>
+
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<script>
+
+    let currentFont = 'Dancing Script';
+
+
+
+    function cambiarFont(font, elemento) {
+
+        currentFont = font;
+
+        document.querySelectorAll('.font-card').forEach(c => c.classList.remove('active-font'));
+
+        elemento.classList.add('active-font');
+
+        actualizar();
+
+    }
+
+
+
+    function actualizar() {
+
+        const texto = document.getElementById('inputTexto').value || "SU TEXTO";
+
+        const numLetras = texto.replace(/\s/g, '').length;
+
+        const precioUnitario = parseFloat(document.querySelector('input[name="material"]:checked').value);
+
+        const tipoJoya = document.getElementById('tipoJoya').value;
+
+        const size = document.getElementById('sizeRange').value;
+
+        
+
+        // Lógica de cálculo
+
+        let extraTipo = (tipoJoya === 'esclava') ? 3000 : 0;
+
+        let total = (numLetras * precioUnitario) + extraTipo;
+
+        let peso = numLetras * 2; // 2 gramos por letra
+
+
+
+        // Actualizar UI
+
+        document.getElementById('textPreview').innerText = texto;
+
+        document.getElementById('textPreview').style.fontFamily = currentFont;
+
+        document.getElementById('textPreview').style.fontSize = size + "px";
+
+        
+
+        document.getElementById('numLetras').innerText = numLetras;
+
+        document.getElementById('pesoEst').innerText = peso + "g aprox.";
+
+        document.getElementById('precioTotal').innerText = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(total);
+
+        
+
+        // Cambiar color visual si es plata
+
+        document.getElementById('textPreview').style.color = (precioUnitario === 600) ? "#C0C0C0" : "#d4af37";
+
+    }
+
+</script>
+
+    <script th:src="@{/resources/js/jquery-3.7.1.js}"></script>
+
+    <script th:src="@{/resources/js/bootstrap.min.js}"></script>
+
+    <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const urlParams = new URLSearchParams(window.location.search);
+
+        if (urlParams.get('status') === 'success') {
+
+            const toastLiveExample = document.getElementById('toastCarrito');
+
+            const toast = new bootstrap.Toast(toastLiveExample);
+
+            toast.show();
+
+            window.history.replaceState({}, document.title, window.location.pathname);
+
+        }
+
+    });
+
+</script>
+
+
+
+</body>
+
+</html>

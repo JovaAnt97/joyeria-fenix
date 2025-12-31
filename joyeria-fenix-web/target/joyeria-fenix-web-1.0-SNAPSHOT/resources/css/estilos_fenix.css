@@ -1,0 +1,71 @@
+/* Estilos para Joyería Fénix */
+body {
+    background-color: #fcfaf7; /* Blanco marfil */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    border-bottom: 3px solid #d4af37; /* Línea dorada */
+}
+
+.logo-img {
+    height: 70px;
+    filter: drop-shadow(0px 0px 2px rgba(212, 175, 55, 0.5));
+}
+
+.bg-gold-gradient {
+    background: linear-gradient(90deg, #1a1a1a 0%, #333333 100%);
+    border-bottom: 1px solid #d4af37;
+}
+
+.nav-link-custom {
+    color: #d4af37 !important;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-link-custom:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 5px #d4af37;
+}
+
+.card-producto {
+    border: none;
+    transition: transform 0.3s;
+}
+
+.card-producto:hover {
+    transform: translateY(-10px);
+}
+
+.btn-warning {
+    background-color: #d4af37;
+    border: none;
+    color: white;
+}
+
+.btn-warning:hover {
+    background-color: #b8962e;
+}
+/* Fondo Premium Joyería Fénix */
+body {
+    background: radial-gradient(circle at top, #1a1a1a 0%, #0a0a0a 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #f8f9fa;
+}
+
+/* Contenedores tipo "Glassmorphism" para que resalte el fondo */
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #212529;
+}
+
+.text-gold { color: #d4af37 !important; }
+.btn-gold { background-color: #d4af37; color: #000; font-weight: bold; border: none; }
+.btn-gold:hover { background-color: #b8962e; color: #fff; }
+

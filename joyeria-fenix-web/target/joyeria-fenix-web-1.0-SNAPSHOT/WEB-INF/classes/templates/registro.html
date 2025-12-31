@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+    <title>Joyería Fénix | Artesanal</title>
+    
+    <link rel="stylesheet" th:href="@{/resources/css/bootstrap.min.css}"> 
+    <link rel="stylesheet" th:href="@{/resources/css/estilos_fenix.css}"> 
+	
+</head>
+<body>
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+    <div class="glass-card p-4 shadow-lg w-100" style="max-width: 450px;">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold">Únete a la <span class="text-gold">Gala</span></h3>
+            <p class="small text-muted">Crea tu cuenta para gestionar tus piezas y créditos.</p>
+        </div>
+        <form action="auth" method="post">
+            <div class="mb-3">
+                <label class="form-label fw-bold small">Nombre Completo</label>
+                <input type="text" name="nombre" class="form-control border-gold" required placeholder="Juan Pérez">
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold small">Correo Electrónico</label>
+                <input type="email" name="email" class="form-control border-gold" required placeholder="tu@email.com">
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold small">Contraseña</label>
+                <input type="password" name="pass" class="form-control border-gold" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-dark w-100 text-gold border-gold py-2 mt-3 fw-bold">
+                REGISTRARME
+            </button>
+            <div class="text-center mt-3">
+                <a th:href="@{/login}" class="text-muted small">¿Ya tienes cuenta? Inicia sesión</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

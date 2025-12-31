@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+    <title>Joyería Fénix | Artesanal</title>
+    
+    <link rel="stylesheet" th:href="@{/resources/css/bootstrap.min.css}"> 
+    <link rel="stylesheet" th:href="@{/resources/css/estilos_fenix.css}"> 
+	
+</head>
+<body>
+<div class="container my-5">
+    <div class="glass-card shadow-lg p-5 border-0">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-6">Solicitud de <span class="text-gold">Crédito Fénix</span></h2>
+            <p class="text-muted">Proceso de aprobación inmediata para clientes distinguidos.</p>
+        </div>
+        
+        <form th:action="@{/procesarSolicitud}" method="post">
+            <h5 class="text-gold border-bottom pb-2 mb-4">1. Datos Personales</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold small">Nombre(s)</label>
+                    <input type="text" name="nombres" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold small">Apellido Paterno</label>
+                    <input type="text" name="apellidoPaterno" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold small">Apellido Materno</label>
+                    <input type="text" name="apellidoMaterno" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold small">Fecha de Nacimiento</label>
+                    <input type="date" name="fechaNacimiento" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold small">Ingreso Mensual Neto ($)</label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input type="number" name="ingreso" class="form-control" placeholder="0.00" step="0.01" required>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="text-gold border-bottom pb-2 mb-4">2. Ubicación</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label class="form-label fw-bold small">Código Postal</label>
+                    <input type="text" id="cp" name="cp" class="form-control border-gold" maxlength="5" onblur="consultarCP()" required>
+                </div>
+                <div class="col-md-9">
+                    <label class="form-label fw-bold small">Colonia</label>
+                    <select id="colonia" name="colonia" class="form-select" required>
+                        <option value="">Ingresa tu CP...</option>
+                    </select>
+                </div>
+            </div>
+
+            <h5 class="text-gold border-bottom pb-2 mb-4">3. Identificación</h5>
+            <div class="p-4 bg-light rounded-3 border mb-5">
+                <label class="fw-bold d-block mb-3">Selecciona el documento que presentarás:</label>
+                <div class="form-check form-check-inline me-4">
+                    <input class="form-check-input" type="radio" name="tipoDoc" id="ine" value="INE" checked>
+                    <label class="form-check-label" for="ine">INE (Vigente)</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="tipoDoc" id="pasaporte" value="PASAPORTE">
+                    <label class="form-check-label" for="pasaporte">Pasaporte Mexicano</label>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-dark btn-lg px-5 shadow border-gold text-gold fw-bold">
+                    CONTINUAR A VERIFICACIÓN BIOMÉTRICA
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

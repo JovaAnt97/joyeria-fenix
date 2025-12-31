@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+    <title>Joyería Fénix | Artesanal</title>
+    
+    <link rel="stylesheet" th:href="@{/resources/css/bootstrap.min.css}"> 
+    <link rel="stylesheet" th:href="@{/resources/css/estilos_fenix.css}"> 
+	
+</head>
+
+<body class="bg-dark text-white">
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 90vh;">
+    <div class="glass-card p-5 shadow-lg text-center" style="max-width: 800px;">
+        <div class="mb-4">
+            <span style="font-size: 4rem;">🦅</span>
+        </div>
+        <h2 class="display-6 fw-bold">Estás a un paso de tu <span class="text-gold">Crédito Fénix</span></h2>
+        <p class="lead text-muted mt-3">Financiamiento artesanal para piezas que duran toda la vida. ¿Cómo deseas continuar?</p>
+        
+        <div class="row mt-5 g-4">
+            <div class="col-md-6">
+                <a th:href="@{/prestamos(paso='solicitud')}" class="btn btn-dark btn-lg w-100 py-3 border-gold text-gold shadow">
+                    YA SOY USUARIO
+                </a>
+                <small class="d-block mt-2 text-muted">Inicia sesión para continuar</small>
+            </div>
+            <div class="col-md-6">
+                <a th:href="@{/prestamos(paso='registro')}" class="btn btn-gold btn-lg w-100 py-3 shadow">
+                    SOY NUEVO
+                </a>
+                <small class="d-block mt-2 text-muted">Crea tu cuenta Fénix</small>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Joyería Fénix | Alta Joyería</title>
+
+    <!-- BOOTSTRAP -->
+    <link th:href="@{/resources/css/bootstrap.min.css}" rel="stylesheet">
+
+    <!-- FUENTES -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* =======================
+           VARIABLES DE MARCA
+        ======================= */
+        :root {
+            --gold: #d4af37;
+            --gold-soft: rgba(212,175,55,0.15);
+            --dark: #0a0a0a;
+            --light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle, #1e1e1e 0%, #000 100%);
+            color: var(--light);
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        /* =======================
+           HEADER PRINCIPAL
+        ======================= */
+        .navbar {
+            background: rgba(10,10,10,0.95);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo-img {
+            height: 50px;
+        }
+
+        .nav-link {
+            color: var(--gold) !important;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* =======================
+           BOTÓN FÉNIX
+        ======================= */
+        .btn-fenix {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+            border-radius: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all .3s;
+        }
+
+        .btn-fenix:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* =======================
+           ANUNCIO CRÉDITO STICKY
+           ✔ pequeño
+           ✔ dorado bajo
+           ✔ parpadeo sutil
+        ======================= */
+        .credito-fenix {
+            position: sticky;
+            top: 72px; /* debajo del navbar */
+            z-index: 1020;
+            background: linear-gradient(135deg, var(--gold-soft), rgba(0,0,0,0.9));
+            border: 1px solid rgba(212,175,55,.4);
+            animation: glowSoft 4s infinite ease-in-out;
+        }
+
+        @keyframes glowSoft {
+            0%, 100% { box-shadow: 0 0 6px rgba(212,175,55,.15); }
+            50% { box-shadow: 0 0 14px rgba(212,175,55,.35); }
+        }
+
+        /* =======================
+           TARJETAS PRODUCTO
+        ======================= */
+        .card-producto {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212,175,55,.3);
+            transition: .3s;
+        }
+
+        .card-producto:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(212,175,55,.2);
+        }
+
+        .card-img-top {
+            height: 280px;
+            object-fit: cover;
+        }
+
+        /* =======================
+           FILTROS
+        ======================= */
+        .filter-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212,175,55,.3);
+        }
+        /* --- EFECTO DE DESTELLOS (PARTÍCULAS) --- */
+        #shine-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =======================
+     NAVBAR ÚNICO
+======================= -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+            <img th:src="@{/resources/img/joyeria_fenix.jpg}" class="logo-img me-2">
+            <div>
+                <div class="fw-bold text-white">FÉNIX</div>
+                <small style="color:var(--gold)">ALTA JOYERÍA</small>
+            </div>
+        </a>
+
+        <!-- BUSCADOR -->
+        <form class="d-none d-lg-flex mx-4 w-50" th:action="@{/}" method="get">
+            <input class="form-control rounded-0 bg-dark text-white border-warning"
+                   type="search" name="txtBuscar"
+                   placeholder="Buscar piezas exclusivas...">
+        </form>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"></button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" th:href="@{/anillos}">Anillos</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/collares}">Collares</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/mis-pedidos}">Mis pedidos</a></li>
+
+                <!-- CARRITO -->
+                <li class="nav-item ms-3">
+                    <a th:href="@{/carrito}" class="btn btn-fenix position-relative">
+                        🛒
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+                            0
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- =======================
+     CRÉDITO FÉNIX STICKY
+======================= -->
+<div class="container my-3">
+    <div class="credito-fenix p-3 text-center">
+        <small class="fw-bold text-uppercase" style="color:var(--gold)">
+            ✨ ¡LUCE HOY, PAGA DESPUÉS! ✨
+        </small>
+        <p class="mb-3">Obtén tu <span class="text-white fw-bold">Crédito Fénix</span> al instante. Aprobación en minutos para piezas maestras.</p>
+        <a th:href="@{/prestamos}" class="btn btn-fenix btn-sm mt-2">
+            Solicitar
+        </a>
+    </div>
+</div>
+
+<!-- =======================
+     CONTENIDO
+======================= -->
+<div class="container my-5">
+    <div class="row g-4">
+
+        <!-- FILTROS -->
+        <aside class="col-md-3">
+            <div class="filter-box p-4">
+                <h5 class="mb-4" style="color:var(--gold)">Refinar</h5>
+
+                <form th:action="@{/}" method="get">
+
+                    <div class="mb-4">
+                        <label class="small fw-bold">Categoría</label>
+                        <select name="cat" class="form-select bg-dark text-white rounded-0">
+                            <option value="">Todas</option>
+                            <option>Anillos</option>
+                            <option>Brazaletes</option>
+                        </select>
+                    </div>
+
+                    <!-- BARRA DE PRECIO FIX -->
+                    <div class="mb-4">
+                        <label class="small fw-bold">Precio máximo</label>
+                        <input type="range" class="form-range"
+                               min="0" max="50000" value="25000"
+                               name="precioMax" id="precioRange">
+
+                        <div class="fw-bold mt-2" style="color:var(--gold)">
+                            $<span id="precioValor">25000</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-fenix w-100">Aplicar</button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- PRODUCTOS -->
+        <main class="col-md-9">
+            <h3 class="mb-4">
+                Colección <span style="color:var(--gold)">Maestra</span>
+            </h3>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col" th:each="p : ${productos}">
+                    <div class="card card-producto h-100">
+                        <img th:src="@{${p.imagenUrl}}" class="card-img-top">
+                        <div class="card-body text-center">
+                            <small th:text="${p.categoria}"></small>
+                            <h5 class="fw-bold my-2" th:text="${p.nombre}"></h5>
+                            <div class="fw-bold fs-5" style="color:var(--gold)"
+                                 th:text="${'$' + p.precio}"></div>
+                            <a th:href="@{/detalle(id=${p.id})}"
+                               class="btn btn-fenix w-100 mt-3">
+                                Explorar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    </div>
+</div>
+
+<!-- JS -->
+<script th:src="@{/resources/js/bootstrap.bundle.min.js}"></script>
+
+<script>
+    // FIX BARRA DE PRECIO
+    const range = document.getElementById('precioRange');
+    const output = document.getElementById('precioValor');
+
+    range.addEventListener('input', () => {
+        output.textContent = range.value;
+    });
+</script>
+
+</body>
+</html>
